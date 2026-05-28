@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THLOG | Logística Inteligente Alimentar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== 1. BARRA DE NAVEGAÇÃO ==================== -->
+  <header class="main-header">
+    <div class="container nav-container">
+      <a href="#" class="logo">THLOG</a>
+      <nav class="nav-menu">
+        <a href="#inicio">Início</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ==================== 2. SEÇÃO HERO (TOPO) ==================== -->
+  <section id="inicio" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>A rota mais segura para a sua carga alimentar.</h1>
+        <p>Garantimos monitoramento térmico em tempo real da origem ao destino final, eliminando quebras e protegendo sua operação de ponta a ponta.</p>
+        <a href="#simulador" class="btn-hero">Iniciar Simulação</a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-badge-live">
+          <span class="ping-circle"></span>● SISTEMA OPERANDO
+        </div>
+        <div class="hero-truck-box">Resfriados / Congelados</div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 3. SEÇÃO: SIMULADOR & DASHBOARD INTEGRADO ==================== -->
+  <section id="simulador" class="freight-section">
+    <div class="container freight-grid">
+      <!-- Coluna da Esquerda: Formulário de Entrada -->
+      <div class="freight-info">
+        <h2>Simulador de Frete Alimentar</h2>
+        <p>Selecione a categoria para ver a estimativa e o prazo médio de transporte para a sua carga congelada ou resfriada.</p>
+        <form class="freight-form" onsubmit="event.preventDefault();">
+          <div class="form-group"
+            <label for="tipo-carga">Tipo de Carga</label>
+            <select id="tipo-carga" name="tipo-carga">
+              <option value="" disabled selected>Selecione...</option>
+              <option value="congelados">Congelados (Carnes e Sorvetes)</option>
+              <option value="resfriados">Resfriados (Laticínios e Frutas)</option>
+              <option value="pereciveis">Perecíveis Gerais</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cep-destino">CEP de Destino</label>
+            <input type="text" id="cep-destino" name="cep-destino" placeholder="00000-000">
+          </div>
+          <div class="form-group">
+            <label for="distancia-km">Distância Estimada (km)</label>
+            <input type="number" id="distancia-km" name="distancia-km" placeholder="Ex: 450">
+          </div>
+          <button type="button" class="btn-calculate">Calcular Rota e Frete</button>
+        </form>
+        <div class="freight-badge">
+          <span class="badge-icon">✓</span>
+          <span>Cálculo integrado às normas da ANVISA</span>
+        </div>
+      </div>
+      <!-- Coluna da Direita: Painel de Telemetria Operacional Amplo -->
+      <div class="telemetry-dashboard">
+        <div class="dash-header">
+          <span class="dash-title">Painel de Telemetria Operacional</span>
+          <span class="status-live"><span class="ping-circle"></span>● LIVE</span>
+        </div>
+        <!-- Grid de Métricas Principais -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="m-label">Cadeia do Frio</span>
+            <span class="m-value metric-value">4.2°C</span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Distância</span>
+            <span class="m-value" id="dash-km">184 km</span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Tempo</span>
+            <span class="m-value" id="dash-tempo">02h 45m</span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Qtd. Carga</span>
+            <span class="m-value">14.5 Ton</span>
+          </div>
+        </div>
+        <!-- O Quadro do Gráfico Expandido de Ponta a Ponta -->
+        <div class="chart-card">
+          <span class="m-label">Gráfico de Telemetria (Tempo Real)</span>
+          <div class="mini-chart">
+            <svg viewBox="0 0 600 75" class="chart-svg" preserveAspectRatio="none">
+              <path d="M 0 55 Q 75 30, 150 45 T 300 20 T 450 35 T 600 15" fill="none" stroke="#2e7d32" stroke-width="3" />
+              <path d="M 0 55 Q 75 30, 150 45 T 300 20 T 450 35 T 600 15 L 600 75 L 0 75 Z" fill="rgba(46, 125, 50, 0.08)" />
+            </svg>
+          </div>
+        </div>
+        <!-- Painel do Mapa da Rota -->
+        <div class="route-map-container">
+          <div class="map-overlay-info">Rota: Matriz → Destino</div>
+          <div class="simulated-map">
+            <div class="map-line"></div>
+            <div class="map-marker vehicle-marker">🚛</div>
+            <div class="map-marker destination-marker">📍</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 4. SEÇÃO: NOSSAS ESPECIALIDADES (ABAIXO DO SIMULADOR) ==================== -->
+  <section id="especialidades" class="specialties-section">
+    <div class="container">
+      <div class="specialties-header">
+        <h2>Nossas Especialidades</h2>
+        <p>Soluções customizadas de ponta a ponta para os indicadores e necessidades do seu negócio.</p>
+      </div>
+      <div class="specialties-grid">
+        <!-- Card 1 -->
+        <div class="specialty-card">
+          <div class="icon-wrapper icon-blue">❄️</div>
+          <h3>Cadeia do Frio</h3>
+          <p>Controle rigoroso de congelados e resfriados com alertas automáticos de temperatura.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="specialty-card">
+          <div class="icon-wrapper icon-orange">🌾</div>
+          <h3>Carga Viva e Perecíveis</h3>
+          <p>Trânsito ágil para menor estresse, minimizando os tempos de parada nas rodovias.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="specialty-card">
+          <div class="icon-wrapper icon-green">🛡️</div>
+          <h3>Padrão ANVISA</h3>
+          <p>Processos 100% alinhados com as normas sanitárias vigentes e rigorosa fiscalização.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 5. SEÇÃO: CONTADORES / IMPACTO ==================== -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">+12M</span>
+        <span class="stat-desc">Quilômetros Monitorados</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">99.8%</span>
+        <span class="stat-desc">Entregas On-Time</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">0%</span>
+        <span class="stat-desc">Perda Térmica de Carga</span>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 6. SEÇÃO: LOGOS DE PARCEIROS FICTÍCIOS ==================== -->
+  <section class="partners-section">
+    <div class="container">
+      <p class="partners-title">Grandes marcas da indústria alimentar que confiam na THLOG</p>
+      <div class="partners-slider">
+        <span class="partner-logo">🥩 FrioAlimentos</span>
+        <span class="partner-logo">🥛 AgroCorte S.A.</span>
+        <span class="partner-logo">🧀 Laticínios Vale</span>
+        <span class="partner-logo">🍎 FreshFood</span>
+        <span class="partner-logo">🐟 TotalFrigo</span>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 7. RODAPÉ MASTER (THLOG) ==================== -->
+  <footer id="sobre" class="main-footer">
+    <div class="footer-hero-brand">
+      <div class="container text-center">
+        <span class="footer-huge-logo">THLOG</span>
+        <p class="footer-tagline">Inteligência logística que preserva o valor de cada quilômetro.</p>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <h4>THLOG Transportes</h4>
+        <p>Líder em soluções inteligentes para a movimentação e monitoramento seguro da cadeia do frio alimentar.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#especialidades">Especialidades</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Conformidade</h4>
+        <ul>
+          <li><a href="#">Normas ANVISA</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Suporte</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 THLOG Transportes S.A. Todos os direitos reservados.</p>
+        <p>Conectando tecnologia e segurança sanitária.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
